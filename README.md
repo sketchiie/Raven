@@ -4,8 +4,6 @@ A compact, crow-compatible Eurorack module built on the RP2040. It is a stripped
 
 Plug it into a computer or a [norns](https://monome.org/docs/norns/) over USB and it behaves like [monome crow](https://monome.org/docs/crow/): live-code it from druid (or [web-druid](https://dessertplanet.co/web-druid/)), run crow scripts from norns, drive it from Max/MSP, or upload a Lua script to run standalone.
 
-> **This repository currently contains the schematic only.** PCB layout, front panel and calibration tooling will follow once they've been proven on more boards.
-
 ## What it is
 
 The Workshop Computer is a general-purpose module with knobs, a switch, LEDs and a dozen jacks, and program cards that change what it does. Blackbird is one of those cards, and it turns the Workshop Computer into a crow. Raven keeps only the hardware Blackbird needs for crow's core I/O, and drops the rest to make a smaller, cheaper, single-purpose module.
@@ -25,7 +23,7 @@ Plus USB-C for the crow serial interface, an EEPROM for calibration data, and BO
 
 A crow.
 
-Unfortunately if you're after the ability to link it up to the ii/i2c ecosystem you're out of luck. There is no i2c header, and as far as I can tell the RP2040 can't act as both an i2c host and a listener so even with an i2c header it wouldn't be possible to fully replicate the original crow's functionality.
+Unfortunately if you're after the ability to link it up to the ii/i2c ecosystem you're out of luck. There is no i2c header, the latest version of Blackbird does support i2c but this was unfortunately designed before that update. Future revisions will feature that header to have compatibility.
 
 The same limitation on the Workshop Computer also applies here causing CV 3 and 4 (originally audio out 1 and 2) to not be perfectly v/oct accurate. They are pretty close though.
 
